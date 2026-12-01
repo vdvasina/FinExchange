@@ -1,0 +1,22 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>FinExchange — Вход</title><link rel="stylesheet" href="theme.css"></head>
+<body>
+  <header><h2>FinExchange — Биржа стажировок</h2></header>
+  <div class="container" style="max-width:420px;">
+    <div class="card">
+      <h3>Вход / Регистрация</h3>
+      <input id="email" type="email" placeholder="Email">
+      <input id="password" type="password" placeholder="Пароль (мин. 6 символов)">
+      <select id="role">
+        <option value="student">Я Студент</option>
+        <option value="employer">Я Работодатель</option>
+      </select>
+      <button onclick="register()">Зарегистрироваться</button>
+      <button onclick="login()" style="background:var(--secondary);">Войти</button>
+      <p id="msg" style="color:red;"></p>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
