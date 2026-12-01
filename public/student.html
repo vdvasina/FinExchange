@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>FinExchange — Студент</title><link rel="stylesheet" href="theme.css"></head>
+<body>
+  <header><h2>FinExchange | Кабинет студента</h2><button onclick="logout()">Выйти</button></header>
+  <div class="container">
+    <div class="card">
+      <h3>Мой профиль (резюме)</h3>
+      <input id="full_name" placeholder="ФИО">
+      <input id="education" placeholder="Курс и направление">
+      <input id="skills" placeholder="Навыки (Python, SQL, Excel)">
+      <input id="projects_link" placeholder="Ссылка на GitHub / портфолио">
+      <button onclick="saveProfile()">Сохранить резюме</button>
+    </div>
+    <div class="card"><h3>Уведомления</h3><div id="notifications">Нет новых уведомлений</div></div>
+    <div class="card">
+      <h3>Поиск стажировок</h3>
+      <div class="row">
+        <input id="search" placeholder="Поиск по названию...">
+        <select id="format"><option value="">Все форматы</option><option value="remote">Удалённо</option><option value="office">Офис</option></select>
+        <button onclick="loadVacancies()">Найти</button>
+      </div>
+      <div id="vacancies"></div>
+    </div>
+    <div class="card"><h3>Мои отклики</h3><div id="my-apps"></div></div>
+  </div>
+  <script src="app.js"></script><script>initStudent();</script>
+</body>
+</html>

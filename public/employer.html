@@ -1,0 +1,23 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>FinExchange — Работодатель</title><link rel="stylesheet" href="theme.css"></head>
+<body>
+  <header><h2>FinExchange | Кабинет работодателя</h2><button onclick="logout()">Выйти</button></header>
+  <div class="container">
+    <div class="card">
+      <h3>Разместить стажировку</h3>
+      <input id="v_title" placeholder="Название позиции">
+      <input id="v_desc" placeholder="Описание задач">
+      <input id="v_req" placeholder="Требования к кандидату">
+      <input id="v_cond" placeholder="Условия (график, команда)">
+      <select id="v_format"><option value="remote">Удалённо</option><option value="office">Офис</option></select>
+      <input id="v_pay" placeholder="Оплата (например: 45 000 руб.)">
+      <input id="v_contacts" placeholder="Контакты HR">
+      <button onclick="createVacancy()">Опубликовать стажировку</button>
+    </div>
+    <div class="card"><h3>Мои вакансии</h3><div id="emp-vacancies"></div></div>
+    <div class="card"><h3>Отклики кандидатов</h3><div id="emp-apps"></div></div>
+  </div>
+  <script src="app.js"></script><script>initEmployer();</script>
+</body>
+</html>
