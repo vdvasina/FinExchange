@@ -1,8 +1,9 @@
-﻿const bcrypt = require('bcrypt');
+﻿require('dotenv').config();
+const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const db = require('../config/db');
 
-const JWT_SECRET = "super_secret_key";
+const JWT_SECRET = process.env.JWT_SECRET || "fallback_secret";
 
 exports.register = async (req, res) => {
   const { email, password, role } = req.body;
