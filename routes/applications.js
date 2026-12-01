@@ -1,18 +1,10 @@
 ﻿const express = require('express');
 const db = require('../config/db');
-const jwt = require('jsonwebtoken');
+const { authenticateToken, requireRole } = require('../middleware/authMiddleware');
+const { changeApplicationStatus } = require('../services/applicationService');
 const router = express.Router();
-const JWT_SECRET = process.env.JWT_SECRET || "fallback_secret";
 
-function auth(req, res, next) {
-  const token = req.headers.authorization?.split(' ')[1];
-  if (!token) return res.status(401).json({ error: 'Нет токена' });
-  try { req.user = jwt.verify(token, JWT_SECRET); next(); }
-  catch { res.status(403).json({ error: 'Неверный токен' }); }
-}
-
-router.post('/', auth, (req, res) => {
-  if (req.user.role !== 'student') return res.status(403).json({ error: 'Только для студентов' });
+router.post('/', authenticateToken, requireRole('student'), (req, res) => {
   db.run('INSERT INTO applications (student_id, vacancy_id, status) VALUES (?, ?, "new")', [req.user.userId, req.body.vacancy_id], function (err) {
     if (err) return res.status(400).json({ error: 'Вы уже откликались на эту стажировку' });
     db.run('INSERT INTO status_history (application_id, old_status, new_status) VALUES (?, NULL, "new")', [this.lastID]);
@@ -20,7 +12,7 @@ router.post('/', auth, (req, res) => {
   });
 });
 
-router.get('/my', auth, (req, res) => {
+router.get('/my', authenticateToken, (req, res) => {
   if (req.user.role === 'student') {
     db.all('SELECT a.*, v.title, v.payment, v.format FROM applications a JOIN vacancies v ON a.vacancy_id = v.id WHERE a.student_id = ?', [req.user.userId], (err, rows) => res.json(rows || []));
   } else {
@@ -28,20 +20,11 @@ router.get('/my', auth, (req, res) => {
   }
 });
 
-router.patch('/:id/status', auth, (req, res) => {
-  const { status } = req.body;
-  db.get('SELECT * FROM applications WHERE id = ?', [req.params.id], (err, app) => {
-    if (!app) return res.status(404).json({ error: 'Отклик не найден' });
-    if ((app.status === 'new' && ['viewed', 'rejected'].includes(status)) || (app.status === 'viewed' && ['invited', 'rejected'].includes(status))) {
-      db.run('UPDATE applications SET status = ? WHERE id = ?', [status, app.id]);
-      res.json({ message: 'Статус обновлён', status });
-    } else {
-      res.status(400).json({ error: 'Недопустимый переход статуса' });
-    }
-  });
+router.patch('/:id/status', authenticateToken, requireRole('employer'), (req, res) => {
+  changeApplicationStatus(req.params.id, req.body.status, (err, result) => err ? res.status(err.code).json({ error: err.message }) : res.json(result));
 });
 
-router.get('/notifications', auth, (req, res) => {
+router.get('/notifications', authenticateToken, (req, res) => {
   db.all('SELECT * FROM notifications WHERE user_id = ? ORDER BY id DESC', [req.user.userId], (err, rows) => res.json(rows || []));
 });
 
