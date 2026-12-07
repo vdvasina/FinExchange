@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "finexchange",
   "version": "1.0.0",
   "description": "Биржа стажировок FinExchange",
@@ -13,5 +13,8 @@
     "express": "^4.18.3",
     "jsonwebtoken": "^9.0.2",
     "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
   }
 }
