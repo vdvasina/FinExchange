@@ -1,24 +1,24 @@
 const { validateProfileInput } = require('../utils/validation');
 
-describe('Модульные тесты: Валидация профиля студента', () => {
-  test('1. Позитивный: корректные ФИО и навыки проходят', () => {
-    const result = validateProfileInput({ fullName: 'Васина Василиса', skills: 'React, JS' });
-    expect(result.isValid).toBe(true);
+describe('validateProfileInput', () => {
+  test('пропускает корректно заполненный профиль', () => {
+    const res = validateProfileInput({ fullName: 'Иванов Иван', skills: ['JS', 'React'] });
+    expect(res.isValid).toBe(true);
   });
 
-  test('2. Негативный: пустое поле навыков блокируется', () => {
-    const result = validateProfileInput({ fullName: 'Васина Василиса', skills: '' });
-    expect(result.isValid).toBe(false);
-    expect(result.error).toBe('Заполните ключевые навыки');
+  test('блокирует пустой массив навыков', () => {
+    const res = validateProfileInput({ fullName: 'Иванов Иван', skills: [] });
+    expect(res.isValid).toBe(false);
+    expect(res.error).toBe('Укажите хотя бы один навык');
   });
 
-  test('3. Граничный: ФИО ровно 100 символов проходит', () => {
-    const validName = 'А'.repeat(100);
-    expect(validateProfileInput({ fullName: validName, skills: 'JS' }).isValid).toBe(true);
+  test('пропускает граничную длину ФИО ровно 100 символов', () => {
+    const res = validateProfileInput({ fullName: 'А'.repeat(100), skills: ['SQL'] });
+    expect(res.isValid).toBe(true);
   });
 
-  test('4. Граничный: ФИО 101 символ блокируется', () => {
-    const longName = 'А'.repeat(101);
-    expect(validateProfileInput({ fullName: longName, skills: 'JS' }).isValid).toBe(false);
+  test('отклоняет ФИО длиной 101 символ', () => {
+    const res = validateProfileInput({ fullName: 'А'.repeat(101), skills: ['SQL'] });
+    expect(res.isValid).toBe(false);
   });
 });
