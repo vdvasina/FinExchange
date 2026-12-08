@@ -1,8 +1,35 @@
-﻿const db = require('../config/db');
-class NotificationObserver {
-  update({ studentId, vacancyTitle, newStatus }) {
-    const labels = { viewed: 'просмотрен работодателем', invited: 'одобрен! Приглашение на собеседование', rejected: 'отклонён' };
-    db.run('INSERT INTO notifications (user_id, message) VALUES (?, ?)', [studentId, `Отклик на «${vacancyTitle}» ${labels[newStatus] || newStatus}.`]);
+﻿class StatusEventManager {
+  constructor() {
+    this.subscribers = [];
+  }
+
+  subscribe(fn) {
+    this.subscribers.push(fn);
+  }
+
+  notify(eventData) {
+    this.subscribers.forEach((fn) => {
+      try {
+        fn(eventData);
+      } catch (err) {
+        console.error('[Observer Error]:', err.message);
+      }
+    });
   }
 }
-module.exports = new NotificationObserver();
+
+const statusEventManager = new StatusEventManager();
+const inMemoryNotifications = [];
+
+statusEventManager.subscribe(({ applicationId, studentId, oldStatus, newStatus }) => {
+  inMemoryNotifications.push({
+    id: inMemoryNotifications.length + 1,
+    studentId,
+    applicationId,
+    message: `Статус вашего отклика #${applicationId} изменён с "${oldStatus}" на "${newStatus}"`,
+    createdAt: new Date().toISOString(),
+    isRead: false
+  });
+});
+
+module.exports = { statusEventManager, inMemoryNotifications };
