@@ -12,8 +12,12 @@ class ApplicationState {
     this.allowedTransitions = allowedTransitions;
   }
 
+  canTransitionTo(targetStatus) {
+    return this.allowedTransitions.includes(targetStatus);
+  }
+
   transitionTo(targetStatus) {
-    if (!this.allowedTransitions.includes(targetStatus)) {
+    if (!this.canTransitionTo(targetStatus)) {
       throw new InvalidStatusTransitionError(this.name, targetStatus);
     }
     return getStateInstance(targetStatus);
@@ -22,7 +26,7 @@ class ApplicationState {
 
 class NewState extends ApplicationState {
   constructor() {
-    super('new', ['viewed', 'invited', 'rejected']);
+    super('new', ['viewed', 'rejected']);
   }
 }
 
