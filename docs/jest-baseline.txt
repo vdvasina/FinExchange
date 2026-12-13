@@ -1,0 +1,18 @@
+PASS tests/validation.test.js
+PASS tests/api.test.js
+PASS tests/applicationStates.test.js
+-----------------------|---------|----------|---------|---------|-------------------
+File                   | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------------------|---------|----------|---------|---------|-------------------
+All files              |      80 |       75 |   81.81 |      80 |                   
+ states                |   77.27 |    55.55 |      80 |   77.27 |                   
+  applicationStates.js |   77.27 |    55.55 |      80 |   77.27 | 41,53,61,63-64    
+ utils                 |    87.5 |     90.9 |     100 |    87.5 |                   
+  validation.js        |    87.5 |     90.9 |     100 |    87.5 | 3                 
+-----------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 3 passed, 3 total
+Tests:       7 passed, 7 total
+Snapshots:   0 total
+Time:        0.753 s
+Ran all test suites.
