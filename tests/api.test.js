@@ -3,6 +3,12 @@ const http = require('http');
 const app = require('../server');
 const { getStateInstance } = require('../states/applicationStates');
 const { changeApplicationStatus } = require('../services/applicationService');
+jest.mock('bcrypt', () => ({
+  hash: jest.fn((pw, rounds, cb) => (cb ? cb(null, 'hashed') : Promise.resolve('hashed'))),
+  hashSync: jest.fn(() => 'hashed'),
+  compare: jest.fn((pw, hash, cb) => (cb ? cb(null, false) : Promise.resolve(false))),
+  compareSync: jest.fn(() => false)
+}));
 
 function sendRequest(server, method, path, body = null) {
   return new Promise((resolve, reject) => {
